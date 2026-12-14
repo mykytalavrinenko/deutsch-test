@@ -18,7 +18,7 @@
     --bad-soft:#FBE8E3;
     --amber:#B8863A;
     --amber-soft:#F5EBD8;
-    --hot-bg:#9A6A22; --blitz-bg:#B4452E; --dlg-bg:#33784F;
+    --hot-bg:#9A6A22; --blitz-bg:#B4452E; --dlg-bg:#33784F; --kas-bg:#4C5AA3;
     --shadow: 0 1px 2px rgba(28,34,46,.04), 0 8px 24px -12px rgba(28,34,46,.18);
   }
   @media (prefers-color-scheme: dark){
@@ -38,7 +38,7 @@
       --bad-soft:#3A2420;
       --amber:#E0B871;
       --amber-soft:#3A2F19;
-      --hot-bg:var(--amber); --blitz-bg:var(--bad); --dlg-bg:var(--good);
+      --hot-bg:var(--amber); --blitz-bg:var(--bad); --dlg-bg:var(--good); --kas-bg:#97A3E6;
       --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
     }
   }
@@ -58,7 +58,7 @@
     --bad-soft:#3A2420;
     --amber:#E0B871;
     --amber-soft:#3A2F19;
-    --hot-bg:var(--amber); --blitz-bg:var(--bad); --dlg-bg:var(--good);
+    --hot-bg:var(--amber); --blitz-bg:var(--bad); --dlg-bg:var(--good); --kas-bg:#97A3E6;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
   }
 
@@ -291,6 +291,31 @@
   .home-card.hot-card{--card-bg:var(--hot-bg);}
   .home-card.blitz-card{--card-bg:var(--blitz-bg);}
   .home-card.dlg-card{--card-bg:var(--dlg-bg);}
+  .home-card.kas-card{--card-bg:var(--kas-bg);}
+  /* ---- Kasus-Training ---- */
+  .k-np{color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:1px 5px;font-weight:600;}
+  .options.k-cases{grid-template-columns:1fr 1fr;}
+  .options.k-cases .opt{text-align:center;font-weight:600;font-size:15.5px;}
+  .options.k-ends{grid-template-columns:repeat(5,1fr);gap:6px;}
+  .options.k-ends .opt{text-align:center;font-weight:700;font-size:16px;padding:12px 2px;}
+  .k-hintbox{background:var(--amber-soft);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:13.5px;margin:0 0 10px;line-height:1.45;}
+  .k-why{background:var(--surface-2);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:13.5px;line-height:1.5;}
+  .k-why p{margin:0 0 7px;}
+  .k-why .k-ans{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;font-size:16px;font-weight:600;margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid var(--border);}
+  .k-say{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--accent-ink);cursor:pointer;display:grid;place-items:center;}
+  .k-say svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .k-tab{width:100%;border-collapse:separate;border-spacing:2px;font-size:12.5px;margin:8px 0 2px;}
+  .k-tab th{font-weight:600;color:var(--ink-muted);font-size:11px;padding:2px;}
+  .k-tab td{padding:5px 3px;text-align:center;border-radius:6px;}
+  .k-tab td:first-child{text-align:left;color:var(--ink-muted);font-size:11.5px;}
+  .k-tab tr.row td{background:color-mix(in srgb, var(--accent-soft) 70%, transparent);}
+  .k-tab td.on{background:var(--accent) !important;color:var(--surface);font-weight:700;}
+  .k-toks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px;}
+  .k-tok:disabled{cursor:default;}
+  .k-tok.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:600;}
+  .k-tok.miss{border-color:var(--amber);background:var(--amber-soft);}
+  .k-tok s{opacity:.75;}
+  .k-legend{font-size:12.5px;color:var(--ink-muted);margin-top:14px;line-height:1.45;}
   .home-card.solid{background:var(--card-bg);border-color:var(--card-bg);color:var(--surface);}
   .home-card.solid:hover{border-color:var(--ink-muted);}
   .home-card.solid .badge-mono{background:color-mix(in srgb, var(--surface) 22%, transparent);color:var(--surface);}
@@ -779,6 +804,14 @@
         <div class="txt">
           <div class="t">Интерактивный диалог</div>
           <div class="d">Тренируй слова в реальной ситуации</div>
+        </div>
+        <div class="chevron">›</div>
+      </button>
+      <button class="home-card solid kas-card" data-target="screen-kasus">
+        <div class="badge-mono" data-ico="layers"></div>
+        <div class="txt">
+          <div class="t">Падежи и склонение</div>
+          <div class="d">Артикли, окончания прилагательных и предлоги — с разбором каждого ответа</div>
         </div>
         <div class="chevron">›</div>
       </button>
@@ -1356,6 +1389,19 @@
   </main>
 </div>
 
+<!-- ================= ПАДЕЖИ И СКЛОНЕНИЕ ================= -->
+<div class="screen" id="screen-kasus">
+  <main class="wrap">
+    <section id="kStart"></section>
+    <section id="kRun" hidden>
+      <div class="daily-top"><span class="daily-block" id="kBlock"></span><span id="kCount"></span></div>
+      <div class="progress-track daily-progress"><div class="progress-fill" id="kProg" style="width:0%"></div></div>
+      <div class="panel daily-task" id="kTask"></div>
+    </section>
+    <section id="kEnd" hidden></section>
+  </main>
+</div>
+
 <div class="word-tip" id="wordTip"></div>
 
 <script>
@@ -1371,6 +1417,7 @@ const SCREEN_TITLES = {
   "screen-redewendungen": "Redewendungen",
   "screen-daily": "Daily Challenge",
   "screen-dialog": "Интерактивный диалог",
+  "screen-kasus": "Падежи и склонение",
 };
 const MODE_TITLES = {hot:"Горячая десятка", blitz:"Блиц 60 секунд", gram:"Тренировка грамматики"};
 // mode="hot" открывает на экране сессий «Горячую десятку» вместо Daily Challenge
@@ -1388,6 +1435,7 @@ function showScreen(id, mode){
     else if(mode!=="gram") dRenderStart();
   }
   if(id==="screen-dialog") dlgRenderList();
+  if(id==="screen-kasus") kRenderStart();
   if(id==="screen-home") dUpdateHome();
 }
 document.querySelectorAll(".home-card").forEach(card=>{
@@ -4948,6 +4996,749 @@ function hRenderStart(){
   dEl("hGo").onclick = hStart;
   dView("dailyStart");
 }
+/* ================= ПАДЕЖИ И СКЛОНЕНИЕ (Kasus-Training) ================= */
+// Задания собираются из шаблонов предложений и словаря существительных с родом,
+// поэтому каждый раз новые. Объяснение строится по тем же правилам, что и ответ.
+const K_CASES = ["Nom","Akk","Dat","Gen"];
+const K_CASE_DE = {Nom:"Nominativ", Akk:"Akkusativ", Dat:"Dativ", Gen:"Genitiv"};
+const K_CASE_Q = {Nom:"кто? что?", Akk:"кого? что? куда?", Dat:"кому? где?", Gen:"чей? чего?"};
+const K_G_RU = {m:"мужской род", f:"женский род", n:"средний род", pl:"множественное число"};
+const K_G_SHORT = {m:"м.р.", f:"ж.р.", n:"ср.р.", pl:"мн.ч."};
+const K_DEF = {Nom:{m:"der",f:"die",n:"das",pl:"die"}, Akk:{m:"den",f:"die",n:"das",pl:"die"},
+  Dat:{m:"dem",f:"der",n:"dem",pl:"den"}, Gen:{m:"des",f:"der",n:"des",pl:"der"}};
+const K_DIES = {Nom:{m:"er",f:"e",n:"es",pl:"e"}, Akk:{m:"en",f:"e",n:"es",pl:"e"},
+  Dat:{m:"em",f:"er",n:"em",pl:"en"}, Gen:{m:"es",f:"er",n:"es",pl:"er"}};
+const K_EIN = {Nom:{m:"",f:"e",n:"",pl:"e"}, Akk:{m:"en",f:"e",n:"",pl:"e"},
+  Dat:{m:"em",f:"er",n:"em",pl:"en"}, Gen:{m:"es",f:"er",n:"es",pl:"er"}};
+const K_ADJ_END = {
+  weak:  {Nom:{m:"e",f:"e",n:"e",pl:"en"}, Akk:{m:"en",f:"e",n:"e",pl:"en"}, Dat:{m:"en",f:"en",n:"en",pl:"en"}, Gen:{m:"en",f:"en",n:"en",pl:"en"}},
+  mixed: {Nom:{m:"er",f:"e",n:"es",pl:"en"}, Akk:{m:"en",f:"e",n:"es",pl:"en"}, Dat:{m:"en",f:"en",n:"en",pl:"en"}, Gen:{m:"en",f:"en",n:"en",pl:"en"}},
+  strong:{Nom:{m:"er",f:"e",n:"es",pl:"e"}, Akk:{m:"en",f:"e",n:"es",pl:"e"}, Dat:{m:"em",f:"er",n:"em",pl:"en"}, Gen:{m:"en",f:"er",n:"en",pl:"er"}},
+};
+const K_DECL = {def:"weak", dies:"weak", indef:"mixed", kein:"mixed", mein:"mixed", none:"strong"};
+const K_DET_RU = {def:"определённый артикль der/die/das", dies:"dieser — склоняется как der", indef:"неопределённый артикль ein",
+  kein:"kein — склоняется как ein, но есть мн.ч.", mein:"mein — притяжательное, склоняется как ein", none:"без артикля"};
+
+// t: p человек, t вещь, s поверхность, l место (внутри), b здание, x можно пройти насквозь, w стена/дверь,
+//    v транспорт, d напиток, f еда, e событие с длительностью, c причина (погода, пробка…)
+// gen — Genitiv ед.ч. (м.р./ср.р.), wk — слабое сущ. (n-Deklination), pos — можно с mein,
+// mass — неисчисляемое, none — можно без артикля, a — подходящие прилагательные
+const K_NOUNS = [
+  {de:"Mann",g:"m",ru:"мужчина",gen:"Mannes",pl:"Männer",t:"p"},
+  {de:"Frau",g:"f",ru:"женщина",pl:"Frauen",t:"p"},
+  {de:"Kind",g:"n",ru:"ребёнок",gen:"Kindes",pl:"Kinder",t:"p",pos:1,a:["klein","nett","süß"]},
+  {de:"Lehrer",g:"m",ru:"учитель",gen:"Lehrers",pl:"Lehrer",t:"p",pos:1},
+  {de:"Lehrerin",g:"f",ru:"учительница",pl:"Lehrerinnen",t:"p",pos:1},
+  {de:"Arzt",g:"m",ru:"врач",gen:"Arztes",pl:"Ärzte",t:"p",pos:1},
+  {de:"Ärztin",g:"f",ru:"врач (женщина)",pl:"Ärztinnen",t:"p",pos:1},
+  {de:"Freund",g:"m",ru:"друг",gen:"Freundes",pl:"Freunde",t:"p",pos:1},
+  {de:"Freundin",g:"f",ru:"подруга",pl:"Freundinnen",t:"p",pos:1},
+  {de:"Kollege",g:"m",ru:"коллега",wk:"Kollegen",pl:"Kollegen",t:"p",pos:1},
+  {de:"Kollegin",g:"f",ru:"коллега (женщина)",pl:"Kolleginnen",t:"p",pos:1},
+  {de:"Nachbar",g:"m",ru:"сосед",wk:"Nachbarn",pl:"Nachbarn",t:"p",pos:1},
+  {de:"Nachbarin",g:"f",ru:"соседка",pl:"Nachbarinnen",t:"p",pos:1},
+  {de:"Junge",g:"m",ru:"мальчик",wk:"Jungen",pl:"Jungen",t:"p",a:["klein","nett"]},
+  {de:"Mädchen",g:"n",ru:"девочка",gen:"Mädchens",pl:"Mädchen",t:"p",a:["klein","nett"]},
+  {de:"Chef",g:"m",ru:"начальник",gen:"Chefs",pl:"Chefs",t:"p",pos:1},
+  {de:"Bruder",g:"m",ru:"брат",gen:"Bruders",pl:"Brüder",t:"p",pos:1,a:["älter","jünger","klein","groß"]},
+  {de:"Schwester",g:"f",ru:"сестра",pl:"Schwestern",t:"p",pos:1,a:["älter","jünger","klein","groß"]},
+  {de:"Großmutter",g:"f",ru:"бабушка",pl:"Großmütter",t:"p",pos:1,a:["alt","nett","lieb"]},
+  {de:"Kunde",g:"m",ru:"клиент",wk:"Kunden",pl:"Kunden",t:"p"},
+  {de:"Student",g:"m",ru:"студент",wk:"Studenten",pl:"Studenten",t:"p"},
+  {de:"Verkäuferin",g:"f",ru:"продавщица",pl:"Verkäuferinnen",t:"p"},
+
+  {de:"Tisch",g:"m",ru:"стол",gen:"Tisches",pl:"Tische",t:"t s",pos:1},
+  {de:"Stuhl",g:"m",ru:"стул",gen:"Stuhls",pl:"Stühle",t:"t s",pos:1},
+  {de:"Bett",g:"n",ru:"кровать",gen:"Bettes",pl:"Betten",t:"t s",pos:1},
+  {de:"Sofa",g:"n",ru:"диван",gen:"Sofas",pl:"Sofas",t:"t s",pos:1},
+  {de:"Buch",g:"n",ru:"книга",gen:"Buches",pl:"Bücher",t:"t",pos:1},
+  {de:"Tasche",g:"f",ru:"сумка",pl:"Taschen",t:"t",pos:1},
+  {de:"Jacke",g:"f",ru:"куртка",pl:"Jacken",t:"t",pos:1},
+  {de:"Handy",g:"n",ru:"мобильный телефон",gen:"Handys",pl:"Handys",t:"t",pos:1},
+  {de:"Schlüssel",g:"m",ru:"ключ",gen:"Schlüssels",pl:"Schlüssel",t:"t",pos:1},
+  {de:"Lampe",g:"f",ru:"лампа",pl:"Lampen",t:"t"},
+  {de:"Uhr",g:"f",ru:"часы",pl:"Uhren",t:"t",pos:1},
+  {de:"Auto",g:"n",ru:"машина",gen:"Autos",pl:"Autos",t:"t v",pos:1},
+  {de:"Fahrrad",g:"n",ru:"велосипед",gen:"Fahrrads",pl:"Fahrräder",t:"t v",pos:1},
+  {de:"Bus",g:"m",ru:"автобус",gen:"Busses",pl:"Busse",t:"v",a:["letzt","voll"]},
+  {de:"Zug",g:"m",ru:"поезд",gen:"Zuges",pl:"Züge",t:"v",a:["letzt","voll"]},
+  {de:"Straßenbahn",g:"f",ru:"трамвай",pl:"Straßenbahnen",t:"v",a:["letzt","voll"]},
+
+  {de:"Küche",g:"f",ru:"кухня",pl:"Küchen",t:"l",pos:1},
+  {de:"Zimmer",g:"n",ru:"комната",gen:"Zimmers",pl:"Zimmer",t:"l",pos:1},
+  {de:"Wohnung",g:"f",ru:"квартира",pl:"Wohnungen",t:"l",pos:1},
+  {de:"Garten",g:"m",ru:"сад",gen:"Gartens",pl:"Gärten",t:"l x",pos:1},
+  {de:"Park",g:"m",ru:"парк",gen:"Parks",pl:"Parks",t:"l x"},
+  {de:"Stadt",g:"f",ru:"город",pl:"Städte",t:"l x"},
+  {de:"Schule",g:"f",ru:"школа",pl:"Schulen",t:"l b"},
+  {de:"Supermarkt",g:"m",ru:"супермаркет",gen:"Supermarkts",pl:"Supermärkte",t:"l b"},
+  {de:"Apotheke",g:"f",ru:"аптека",pl:"Apotheken",t:"l b"},
+  {de:"Bahnhof",g:"m",ru:"вокзал",gen:"Bahnhofs",pl:"Bahnhöfe",t:"b"},
+  {de:"Haus",g:"n",ru:"дом",gen:"Hauses",pl:"Häuser",t:"b x",pos:1},
+  {de:"Kirche",g:"f",ru:"церковь",pl:"Kirchen",t:"b"},
+  {de:"Wand",g:"f",ru:"стена",pl:"Wände",t:"w"},
+  {de:"Tür",g:"f",ru:"дверь",pl:"Türen",t:"w"},
+  {de:"Fenster",g:"n",ru:"окно",gen:"Fensters",pl:"Fenster",t:"w"},
+
+  {de:"Kaffee",g:"m",ru:"кофе",gen:"Kaffees",t:"d",mass:1,none:1,a:["heiß","stark","kalt"]},
+  {de:"Tee",g:"m",ru:"чай",gen:"Tees",t:"d",mass:1,none:1,a:["heiß","grün"]},
+  {de:"Wasser",g:"n",ru:"вода",gen:"Wassers",t:"d",mass:1,none:1,a:["kalt","warm"]},
+  {de:"Milch",g:"f",ru:"молоко",t:"d",mass:1,none:1,a:["frisch","kalt"]},
+  {de:"Brot",g:"n",ru:"хлеб",gen:"Brotes",t:"f",mass:1,none:1,a:["frisch"]},
+  {de:"Kuchen",g:"m",ru:"пирог, торт",gen:"Kuchens",pl:"Kuchen",t:"f t",a:["lecker","frisch"]},
+  {de:"Suppe",g:"f",ru:"суп",pl:"Suppen",t:"f",a:["heiß","lecker"]},
+
+  {de:"Regen",g:"m",ru:"дождь",gen:"Regens",t:"c",mass:1,none:1,a:["stark"]},
+  {de:"Wetter",g:"n",ru:"погода",gen:"Wetters",t:"c",mass:1,none:1,a:["schlecht","schön"]},
+  {de:"Stau",g:"m",ru:"пробка",gen:"Staus",pl:"Staus",t:"c",a:["lang"]},
+  {de:"Sturm",g:"m",ru:"буря",gen:"Sturms",pl:"Stürme",t:"c",a:["stark"]},
+  {de:"Krankheit",g:"f",ru:"болезнь",pl:"Krankheiten",t:"c e",a:["lang","schwer"]},
+  {de:"Unterricht",g:"m",ru:"урок, занятия",gen:"Unterrichts",t:"e",mass:1,a:["lang"]},
+  {de:"Urlaub",g:"m",ru:"отпуск",gen:"Urlaubs",pl:"Urlaube",t:"e",a:["lang","kurz"]},
+  {de:"Pause",g:"f",ru:"перерыв",pl:"Pausen",t:"e",a:["kurz","lang"]},
+  {de:"Film",g:"m",ru:"фильм",gen:"Films",pl:"Filme",t:"e",a:["lang","spannend"]},
+  {de:"Prüfung",g:"f",ru:"экзамен",pl:"Prüfungen",t:"e",a:["schwer","lang"]},
+  {de:"Konzert",g:"n",ru:"концерт",gen:"Konzerts",pl:"Konzerte",t:"e",a:["laut","lang"]},
+];
+const K_ADJ = [["neu","p t l b v w"],["alt","p t l b v x"],["jung","p"],["nett","p"],["freundlich","p"],
+  ["klein","t l b s"],["groß","t l b s x w"],["schön","t l b x"],["rot","t v w"],["schwarz","t v"],
+  ["billig","t"],["bequem","s"],["modern","l b v"],["ruhig","l x"],["hell","l"],["weiß","w"]];
+
+// Шаблоны: c — падеж, need — какие существительные подходят, s — предложение ({NP} — группа, {V:ед|мн} — глагол),
+// why — почему этот падеж, q — подсказка-вопрос, pl — можно мн.ч., neg — можно kein, prep — предлог, wo — где/куда
+const K_FRAMES = [
+  // ---- Nominativ
+  {c:"Nom", need:"p", s:"{NP} {V:wartet|warten} vor der Tür.", pl:1, why:"Это подлежащее: кто ждёт у двери? Подлежащее всегда стоит в Nominativ.", q:"Задай вопрос к выделенной группе: кто ждёт у двери? Подлежащее или дополнение?"},
+  {c:"Nom", need:"p", s:"{NP} {V:wohnt|wohnen} jetzt in Berlin.", pl:1, why:"Это подлежащее: кто живёт в Берлине? Подлежащее → Nominativ.", q:"Кто живёт в Берлине? Это подлежащее или дополнение?"},
+  {c:"Nom", need:"t", s:"{NP} {V:ist|sind} leider kaputt.", pl:1, why:"Это подлежащее: что сломалось? Подлежащее → Nominativ.", q:"Что сломалось? Это подлежащее или дополнение?"},
+  {c:"Nom", need:"p t", s:"{V:Das ist|Das sind} {NP}.", pl:1, why:"После sein («Das ist …») стоит Nominativ: это не дополнение, а именная часть сказуемого. То же после werden и bleiben: «Er wird ein guter Arzt».", q:"Глагол sein не берёт дополнений. Какой падеж после «Das ist …»?"},
+  {c:"Nom", need:"e c", s:"{NP} war wirklich schlimm.", why:"Это подлежащее: что было ужасным? Подлежащее → Nominativ.", q:"Что было ужасным? Это подлежащее или дополнение?"},
+  {c:"Nom", need:"d f", s:"{NP} {V:schmeckt|schmecken} wirklich gut.", pl:1, why:"Это подлежащее: что вкусное? Подлежащее → Nominativ.", q:"Что здесь вкусное? Это подлежащее или дополнение?"},
+  {c:"Nom", need:"b", s:"{NP} {V:ist|sind} gleich um die Ecke.", pl:1, why:"Это подлежащее: что находится за углом? Подлежащее → Nominativ.", q:"Что находится за углом? Подлежащее или дополнение?"},
+  // ---- Akkusativ
+  {c:"Akk", need:"p", s:"Ich besuche morgen {NP}.", pl:1, why:"besuchen (навещать кого?) берёт прямое дополнение → Akkusativ.", q:"besuchen — навещать кого?"},
+  {c:"Akk", need:"p", s:"Kennst du {NP}?", pl:1, why:"kennen (знать кого? что?) → прямое дополнение в Akkusativ.", q:"kennen — знать кого?"},
+  {c:"Akk", need:"p t", s:"Wir sehen {NP} jeden Tag.", pl:1, why:"sehen (видеть кого? что?) → прямое дополнение в Akkusativ.", q:"sehen — видеть кого? что?"},
+  {c:"Akk", need:"t", s:"Ich kaufe heute {NP}.", pl:1, neg:1, why:"kaufen (покупать что?) → прямое дополнение в Akkusativ.", q:"kaufen — покупать что?"},
+  {c:"Akk", need:"t", s:"Er sucht schon lange {NP}.", pl:1, why:"suchen (искать что? кого?) → Akkusativ.", q:"suchen — искать что?"},
+  {c:"Akk", need:"t", s:"Hast du {NP}?", pl:1, neg:1, why:"haben (иметь что?) всегда с Akkusativ: «Ich habe einen Hund», не «ein Hund».", q:"haben — иметь что?"},
+  {c:"Akk", need:"d", s:"Ich trinke morgens {NP}.", why:"trinken (пить что?) → прямое дополнение в Akkusativ.", q:"trinken — пить что?"},
+  {c:"Akk", need:"f", s:"Wir essen heute {NP}.", why:"essen (есть что?) → прямое дополнение в Akkusativ.", q:"essen — есть что?"},
+  {c:"Akk", need:"t b", s:"Hier gibt es {NP}.", pl:1, neg:1, why:"После es gibt (есть, имеется) всегда Akkusativ: подлежащее здесь es, а то, что «есть», — дополнение. «Es gibt einen Park», а не «ein Park».", q:"В «es gibt» подлежащее — es. Тогда чем является то, что «есть»?"},
+  {c:"Akk", need:"p", s:"Ich frage {NP} nach dem Weg.", pl:1, why:"fragen требует Akkusativ: по-немецки спрашивают «кого?», хотя по-русски «у кого».", q:"fragen — по-немецки спрашивают «кого?», а не «у кого?»"},
+  {c:"Akk", need:"t", s:"Ich gebe dem Kind {NP}.", why:"У geben два дополнения: кому? — Dativ (dem Kind), что? — Akkusativ. Вещь всегда в Akkusativ.", q:"geben: «кому» уже есть (dem Kind). А что даю?"},
+  {c:"Akk", need:"l b", s:"Sie zeigt mir {NP}.", why:"У zeigen два дополнения: кому? — Dativ (mir), что? — Akkusativ.", q:"zeigen: «кому» уже есть (mir). А что показывает?"},
+  // ---- Dativ
+  {c:"Dat", need:"p", s:"Ich helfe {NP}.", pl:1, why:"helfen всегда требует Dativ: помогать кому?", q:"helfen — помогать кому?"},
+  {c:"Dat", need:"p", s:"Wir danken {NP} für alles.", pl:1, why:"danken требует Dativ: по-немецки благодарят «кому?». Русское «благодарить кого» здесь сбивает.", q:"danken — в немецком благодарят «кому?»"},
+  {c:"Dat", need:"p", s:"Das Handy gehört {NP}.", pl:1, why:"gehören (принадлежать кому?) → Dativ.", q:"gehören — принадлежать кому?"},
+  {c:"Dat", need:"p", s:"Die Wohnung gefällt {NP} sehr.", pl:1, why:"gefallen (нравиться кому?) → Dativ. Как в русском «мне нравится»: тот, кому нравится, — в Dativ, а то, что нравится, — подлежащее.", q:"gefallen — нравиться кому?"},
+  {c:"Dat", need:"p", s:"Ich gratuliere {NP} zum Geburtstag.", pl:1, why:"gratulieren требует Dativ: по-немецки поздравляют «кому?», а не «кого?».", q:"gratulieren — по-немецки поздравляют «кому?»"},
+  {c:"Dat", need:"p", s:"Warum antwortest du {NP} nicht?", pl:1, why:"antworten (отвечать кому?) → Dativ.", q:"antworten — отвечать кому?"},
+  {c:"Dat", need:"p", s:"Ich gebe {NP} das Geld.", pl:1, why:"У geben два дополнения: что? — Akkusativ (das Geld), кому? — Dativ. Человек, который получает, всегда в Dativ.", q:"geben: «что» уже есть (das Geld). А кому даю?"},
+  {c:"Dat", need:"p", s:"Sie schenkt {NP} ein Buch.", pl:1, why:"У schenken два дополнения: что? — Akkusativ (ein Buch), кому? — Dativ.", q:"schenken — дарить кому?"},
+  {c:"Dat", need:"p", s:"Kannst du {NP} die Regel erklären?", pl:1, why:"У erklären два дополнения: что? — Akkusativ (die Regel), кому? — Dativ.", q:"erklären — объяснять кому?"},
+  {c:"Dat", need:"p", s:"Der Kuchen schmeckt {NP} nicht.", pl:1, why:"schmecken (быть по вкусу кому?) → Dativ.", q:"schmecken — кому не нравится на вкус?"},
+  {c:"Dat", need:"p", s:"Ich glaube {NP} kein Wort.", pl:1, why:"glauben + человек → Dativ (верить кому?). А вещь — в Akkusativ: «Ich glaube das nicht».", q:"glauben — верить кому?"},
+  // ---- Genitiv
+  {c:"Gen", need:"p", s:"Das ist das Auto {NP}.", pl:1, why:"Принадлежность (чья машина?) передаёт Genitiv. Он стоит после существительного: das Auto des Mannes — машина мужчины.", q:"Чья это машина?"},
+  {c:"Gen", need:"p", s:"Der Name {NP} ist mir nicht bekannt.", pl:1, why:"Чьё имя? — Genitiv после существительного.", q:"Чьё имя?"},
+  {c:"Gen", need:"p", s:"Die Wohnung {NP} ist sehr hell.", pl:1, why:"Чья квартира? — Genitiv после существительного.", q:"Чья квартира?"},
+  {c:"Gen", need:"t", s:"Die Farbe {NP} gefällt mir.", why:"Цвет чего? — Genitiv после существительного.", q:"Цвет чего?"},
+  {c:"Gen", need:"b", s:"Das Dach {NP} ist ganz neu.", why:"Крыша чего? — Genitiv после существительного.", q:"Крыша чего?"},
+  {c:"Gen", need:"e", s:"Am Ende {NP} waren alle müde.", why:"В конце чего? — Genitiv: am Ende des Films.", q:"В конце чего?"},
+  // ---- Предлоги + Akkusativ
+  {c:"Akk", prep:"für", need:"p", s:"Das Geschenk ist für {NP}.", pl:1, why:"für всегда требует Akkusativ."},
+  {c:"Akk", prep:"für", need:"t", s:"Ich brauche Geld für {NP}.", pl:1, why:"für всегда требует Akkusativ."},
+  {c:"Akk", prep:"ohne", need:"p", s:"Ich fahre nicht ohne {NP}.", pl:1, why:"ohne всегда требует Akkusativ."},
+  {c:"Akk", prep:"gegen", need:"p", s:"Wir spielen heute gegen {NP}.", pl:1, why:"gegen всегда требует Akkusativ."},
+  {c:"Akk", prep:"durch", need:"x", s:"Wir gehen durch {NP}.", why:"durch (через, сквозь) всегда требует Akkusativ."},
+  {c:"Akk", prep:"um", need:"b", s:"Wir laufen einmal um {NP}.", why:"um (вокруг) всегда требует Akkusativ."},
+  // ---- Предлоги + Dativ
+  {c:"Dat", prep:"mit", need:"p", s:"Ich gehe mit {NP} ins Kino.", pl:1, why:"mit всегда требует Dativ."},
+  {c:"Dat", prep:"mit", need:"v", s:"Ich fahre mit {NP} zur Arbeit.", why:"mit всегда требует Dativ — и с транспортом тоже: mit dem Bus, mit der Straßenbahn."},
+  {c:"Dat", prep:"zu", need:"p", s:"Morgen gehe ich zu {NP}.", why:"zu (к кому-то) всегда требует Dativ — даже при движении «куда?»."},
+  {c:"Dat", prep:"bei", need:"p", s:"Ich wohne zurzeit bei {NP}.", pl:1, why:"bei (у кого-то) всегда требует Dativ."},
+  {c:"Dat", prep:"von", need:"p", s:"Das ist ein Brief von {NP}.", pl:1, why:"von (от кого-то) всегда требует Dativ."},
+  {c:"Dat", prep:"aus", need:"l b", s:"Sie kommt gerade aus {NP}.", why:"aus (из) всегда требует Dativ, хотя это движение."},
+  {c:"Dat", prep:"nach", need:"e", s:"Nach {NP} gehen wir essen.", why:"nach (после) всегда требует Dativ."},
+  {c:"Dat", prep:"gegenüber", need:"b", s:"Wir wohnen gegenüber {NP}.", why:"gegenüber (напротив) требует Dativ."},
+  // ---- Предлоги + Genitiv
+  {c:"Gen", prep:"wegen", need:"c", s:"Wegen {NP} kommen wir zu spät.", why:"wegen (из-за) требует Genitiv. В разговоре иногда слышно wegen + Dativ, но правильно — Genitiv."},
+  {c:"Gen", prep:"trotz", need:"c", s:"Trotz {NP} fahren wir los.", why:"trotz (несмотря на) требует Genitiv."},
+  {c:"Gen", prep:"während", need:"e", s:"Während {NP} ist das Handy aus.", why:"während (во время) требует Genitiv."},
+  {c:"Gen", prep:"statt", need:"t d", s:"Statt {NP} nehme ich lieber etwas anderes.", why:"statt (вместо) требует Genitiv."},
+  // ---- Wechselpräpositionen: где? → Dativ, куда? → Akkusativ
+  {c:"Akk", prep:"in", wo:"wohin", need:"l", s:"Ich gehe jetzt in {NP}.", why:"gehen in — движение внутрь: иду куда? → Akkusativ."},
+  {c:"Dat", prep:"in", wo:"wo", need:"l", s:"Ich bin gerade in {NP}.", why:"sein — нахождение: где я? → Dativ."},
+  {c:"Akk", prep:"auf", wo:"wohin", need:"s", s:"Ich lege das Handy auf {NP}.", why:"legen (класть) — действие с направлением: кладу куда? → Akkusativ."},
+  {c:"Dat", prep:"auf", wo:"wo", need:"s", s:"Das Handy liegt auf {NP}.", why:"liegen (лежать) — состояние: лежит где? → Dativ."},
+  {c:"Dat", prep:"unter", wo:"wo", need:"s", s:"Die Katze schläft unter {NP}.", why:"Спит где? — место, движения нет → Dativ."},
+  {c:"Akk", prep:"unter", wo:"wohin", need:"s", s:"Der Hund legt sich unter {NP}.", why:"sich legen (ложиться) — действие с направлением: ложится куда? → Akkusativ. Сравни: «Der Hund liegt unter dem Tisch» (лежит где?) → Dativ."},
+  {c:"Akk", prep:"an", wo:"wohin", need:"w", s:"Ich hänge das Bild an {NP}.", why:"hängen в значении «вешать» — вешаю куда? → Akkusativ. Сравни: «Das Bild hängt an der Wand» (висит где?) → Dativ."},
+  {c:"Dat", prep:"an", wo:"wo", need:"w", s:"Das Bild hängt an {NP}.", why:"hängen в значении «висеть» — висит где? → Dativ."},
+  {c:"Dat", prep:"neben", wo:"wo", need:"b", s:"Das Auto steht neben {NP}.", why:"stehen (стоять) — состояние: стоит где? → Dativ."},
+  {c:"Akk", prep:"neben", wo:"wohin", need:"b", s:"Ich stelle das Fahrrad neben {NP}.", why:"stellen (ставить) — действие: ставлю куда? → Akkusativ."},
+  {c:"Dat", prep:"vor", wo:"wo", need:"b", s:"Wir warten vor {NP}.", why:"warten — ждём где? → Dativ."},
+  {c:"Akk", prep:"vor", wo:"wohin", need:"b", s:"Er stellt das Auto vor {NP}.", why:"stellen (ставить) — действие: ставит куда? → Akkusativ."},
+  {c:"Dat", prep:"hinter", wo:"wo", need:"b", s:"Der Parkplatz liegt hinter {NP}.", why:"liegen — находится где? → Dativ."},
+  {c:"Akk", prep:"hinter", wo:"wohin", need:"b", s:"Wir stellen die Fahrräder hinter {NP}.", why:"stellen (ставить) — действие: ставим куда? → Akkusativ."},
+  {c:"Dat", prep:"über", wo:"wo", need:"s", s:"Die Lampe hängt über {NP}.", why:"hängen в значении «висеть» — висит где? → Dativ."},
+  {c:"Akk", prep:"über", wo:"wohin", need:"s", s:"Ich hänge die Lampe über {NP}.", why:"hängen в значении «вешать» — вешаю куда? → Akkusativ."},
+];
+const K_PREP_RULE = {
+  Akk:"Только с Akkusativ: durch, für, gegen, ohne, um.",
+  Dat:"Только с Dativ: aus, bei, mit, nach, seit, von, zu (и gegenüber).",
+  Gen:"С Genitiv: wegen, trotz, während, statt.",
+  W:"Wechselpräpositionen (an, auf, hinter, in, neben, über, unter, vor, zwischen): где? (Wo?) → Dativ, куда? (Wohin?) → Akkusativ.",
+};
+const K_PREPS = {
+  Akk:[["durch","через"],["für","для"],["gegen","против"],["ohne","без"],["um","вокруг"]],
+  Dat:[["aus","из"],["bei","у, при"],["mit","с"],["nach","после"],["seit","с (времени)"],["von","от"],["zu","к"]],
+  Gen:[["wegen","из-за"],["trotz","несмотря на"],["während","во время"],["statt","вместо"]],
+  W:[["an","у, на"],["auf","на"],["hinter","за"],["in","в"],["neben","рядом с"],["über","над"],["unter","под"],["vor","перед"]],
+};
+const K_CONTR = {in:["dem","das"], an:["dem","das"], zu:["dem","der"], bei:["dem"], von:["dem"]};
+
+const kPick = a=> a[Math.floor(Math.random()*a.length)];
+const kHas = (n, need)=> need.split(" ").some(x=> n.t.split(" ").includes(x));
+const kCap = s=> s.charAt(0).toUpperCase() + s.slice(1);
+function kDet(det, c, g){
+  if(det==="def") return K_DEF[c][g];
+  if(det==="dies") return "dies"+K_DIES[c][g];
+  if(det==="none") return "";
+  if(det==="indef") return g==="pl" ? null : "ein"+K_EIN[c][g];
+  return det+K_EIN[c][g];   // kein, mein
+}
+function kNoun(n, c, num){
+  if(num==="pl"){ const p = n.pl; return c==="Dat" && !/[ns]$/.test(p) ? p+"n" : p; }
+  if(n.wk) return c==="Nom" ? n.de : n.wk;
+  if(c==="Gen" && n.g!=="f") return n.gen;
+  return n.de;
+}
+const kG = sp=> sp.num==="pl" ? "pl" : sp.n.g;
+// Падежи для «неверных» форм; у где/куда второй падеж тоже даёт правильное (хоть и другое по смыслу) предложение
+const kOtherCases = t=> K_CASES.filter(c=> c!==t.sp.c && !(t.fr.wo && (c==="Akk" || c==="Dat")));
+const kBanned = t=> t.fr.wo ? new Set(["Akk","Dat"].filter(c=> c!==t.sp.c).map(c=> kDet(t.sp.det, c, kG(t.sp)))) : new Set();
+// Части группы: артикль, прилагательное (основа + окончание), существительное
+function kParts(sp, c){
+  c = c || sp.c;
+  const g = kG(sp), end = sp.adj ? K_ADJ_END[K_DECL[sp.det]][c][g] : "";
+  return {det:kDet(sp.det, c, g), adj:sp.adj ? sp.adj+end : "", end, noun:kNoun(sp.n, c, sp.num)};
+}
+const kJoin = p=> [p.det, p.adj, p.noun].filter(Boolean).join(" ");
+// Предложение: before + группа + after (с согласованием глагола по числу)
+function kSplit(fr, num){
+  const s = fr.s.replace(/\{V:([^|}]*)\|([^}]*)\}/, (m,a,b)=> num==="pl" ? b : a);
+  const i = s.indexOf("{NP}");
+  return {before:s.slice(0,i), after:s.slice(i+4)};
+}
+function kSentence(fr, sp, parts){
+  const {before, after} = kSplit(fr, sp.num);
+  const np = kJoin(parts || kParts(sp));
+  return before ? before+np+after : kCap(np)+after;
+}
+// Все грамматически верные варианты той же группы (ед. и мн.ч.) — чтобы не дать «неверный» вариант, который на деле тоже правильный
+function kVariants(fr, sp){
+  const out = [];
+  ["sg","pl"].forEach(num=>{
+    if(num==="pl" && !sp.n.pl) return;
+    const s2 = Object.assign({}, sp, {num});
+    const p = kParts(s2);
+    if(p.det===null) return;
+    const sp2 = kSplit(fr, num);
+    out.push({num, p, before:sp2.before, after:sp2.after});
+  });
+  return out;
+}
+
+function kMakeSpec(fr, adjMode, usedNouns){
+  let nouns = K_NOUNS.filter(n=> kHas(n, fr.need));
+  const fresh = nouns.filter(n=> !usedNouns.has(n.de));
+  if(fresh.length) nouns = fresh;
+  const n = kPick(nouns);
+  const num = fr.pl && n.pl && Math.random()<0.3 ? "pl" : "sg";
+  let dets;
+  if(num==="pl") dets = ["def","def","none", n.pos ? "mein" : null, fr.neg ? "kein" : null];
+  else if(n.mass) dets = /^(d|f)$/.test(fr.need) ? (n.none ? ["none"] : ["def"]) : (n.none ? ["def","def","none"] : ["def","dies"]);
+  else dets = ["def","def","indef","indef","dies", n.pos ? "mein" : null, n.pos ? "mein" : null, fr.neg ? "kein" : null];
+  dets = dets.filter(Boolean);
+  // in dem → im, zu der → zur … — такие сочетания в заданиях не используем
+  if(fr.prep && K_CONTR[fr.prep]){
+    const g = num==="pl" ? "pl" : n.g;
+    if(K_CONTR[fr.prep].includes(K_DEF[fr.c][g])){
+      dets = dets.filter(d=> d!=="def");
+      if(!dets.length) dets = n.mass ? ["dies"] : ["indef","dies"];
+    }
+  }
+  const det = kPick(dets);
+  const adjs = n.a || K_ADJ.filter(a=> kHas(n, a[1])).map(a=> a[0]);
+  let adj = null;
+  if(adjs.length && (det==="none" || adjMode==="always" || Math.random() < adjMode)) adj = kPick(adjs);
+  return {n, num, det: det==="none" && !adj ? "def" : det, adj, c:fr.c};
+}
+
+/* ---- объяснение ---- */
+function kTable(sp){
+  const fam = sp.det, decl = K_DECL[fam], g = kG(sp);
+  const head = `<tr><th></th>${["m","f","n","pl"].map(x=>`<th>${K_G_SHORT[x]}</th>`).join("")}</tr>`;
+  const rows = K_CASES.map(c=> `<tr class="${c===sp.c ? "row" : ""}"><td>${K_CASE_DE[c]}</td>${["m","f","n","pl"].map(x=>{
+    const d = kDet(fam, c, x);
+    const cell = d===null ? "—" : [d, sp.adj ? "…"+K_ADJ_END[decl][c][x] : ""].filter(Boolean).join(" ");
+    return `<td class="${c===sp.c && x===g ? "on" : ""}">${escapeHtml(cell)}</td>`;
+  }).join("")}</tr>`).join("");
+  return `<table class="k-tab">${head}${rows}</table>`;
+}
+function kAdjRule(sp, p){
+  const decl = K_DECL[sp.det];
+  if(decl==="weak") return `После ${sp.det==="dies" ? "dieser" : "определённого артикля"} падеж уже виден по артиклю, поэтому у прилагательного «слабое» окончание: -e только в Nominativ ед.ч. и в Akkusativ ж.р. и ср.р., во всех остальных формах -en.`;
+  if(decl==="mixed"){
+    if(p.end==="er") return `${p.det} в Nominativ м.р. — без окончания и не показывает род. Поэтому род показывает прилагательное: окончание как у der → -er (ein alter Mann).`;
+    if(p.end==="es") return `${p.det} в ср.р. (Nominativ и Akkusativ) — без окончания и не показывает род. Поэтому окончание берёт прилагательное: как у das → -es (ein kleines Kind).`;
+    if(p.end==="e") return `Женский род в Nominativ и Akkusativ: ${p.det} → прилагательное на -e (eine nette Frau).`;
+    return `После ein/kein/mein артикль уже показывает падеж (${p.det}), поэтому прилагательное получает -en. Так во всех формах Dativ и Genitiv, в Akkusativ м.р. и во множественном числе.`;
+  }
+  if(sp.c==="Gen" && sp.num!=="pl" && sp.n.g!=="f") return `Артикля нет, и обычно прилагательное берёт окончание артикля. Исключение — Genitiv м.р. и ср.р.: здесь -en, потому что падеж уже виден по -s у существительного (des ${sp.n.gen} → ${p.adj} ${p.noun}).`;
+  const art = K_DEF[sp.c][kG(sp)];
+  return `Артикля нет, поэтому падеж и род показывает само прилагательное: оно берёт окончание определённого артикля. Здесь был бы «${art}» → окончание -${p.end}.`;
+}
+function kNounNote(sp, p){
+  const n = sp.n;
+  if(sp.num==="pl" && sp.c==="Dat" && p.noun!==n.pl) return `Во множественном числе в Dativ к существительному добавляется -n: die ${n.pl} → den ${p.noun}.`;
+  if(sp.num==="pl" && sp.c==="Dat") return `В Dativ мн.ч. обычно добавляется -n, но ${n.pl} уже оканчивается на -${n.pl.slice(-1)}, поэтому форма не меняется.`;
+  if(sp.num!=="pl" && n.wk && sp.c!=="Nom") return `${n.de} — «слабое» существительное (n-Deklination): во всех падежах, кроме Nominativ ед.ч., оно получает -n/-en: den, dem, des ${n.wk}.`;
+  if(sp.num!=="pl" && sp.c==="Gen" && n.g!=="f") return `В Genitiv у существительных м.р. и ср.р. появляется окончание -s или -es: ${K_DEF.Nom[n.g]} ${n.de} → des ${n.gen}.`;
+  return "";
+}
+function kWhy(fr){
+  let w = fr.why;
+  if(fr.prep){
+    const cat = fr.wo ? "W" : fr.c;
+    w += " " + K_PREP_RULE[cat];
+  }
+  return w;
+}
+function kExplain(t, extra){
+  const sp = t.sp, fr = t.fr, p = kParts(sp), g = kG(sp);
+  const sent = kSentence(fr, sp, p);
+  const nounLine = sp.num==="pl"
+    ? `<b>Число:</b> множественное — die ${escapeHtml(sp.n.pl)} («${escapeHtml(sp.n.ru)}»).`
+    : `<b>Род:</b> ${escapeHtml(sp.n.de)} — ${K_G_RU[g]} (${K_DEF.Nom[g]} ${escapeHtml(sp.n.de)}, «${escapeHtml(sp.n.ru)}»).`;
+  const detLine = sp.det==="none"
+    ? `<b>Артикль:</b> нет (${escapeHtml(sp.num==="pl" ? "множественное число без артикля" : "неисчисляемое существительное")}).`
+    : `<b>Артикль:</b> ${K_DET_RU[sp.det]}. ${K_CASE_DE[sp.c]} + ${K_G_SHORT[g]} → <b>${escapeHtml(p.det)}</b>.`;
+  const adjLine = sp.adj ? `<b>Прилагательное:</b> ${escapeHtml(sp.adj)} + -${p.end} → <b>${escapeHtml(p.adj)}</b>. ${escapeHtml(kAdjRule(sp, p))}` : "";
+  const nn = kNounNote(sp, p);
+  return `<div class="k-why">
+    <div class="k-ans"><span>${escapeHtml(sent)}</span>${D_TTS ? `<button class="k-say" type="button" aria-label="Озвучить">${icoSVG("speaker")}</button>` : ""}</div>
+    ${extra ? `<p>${extra}</p>` : ""}
+    <p><b>Падеж: ${K_CASE_DE[sp.c]}</b> (${K_CASE_Q[sp.c]}). ${escapeHtml(kWhy(fr))}</p>
+    <p>${nounLine}</p>
+    <p>${detLine}</p>
+    ${adjLine ? `<p>${adjLine}</p>` : ""}
+    ${nn ? `<p><b>Существительное:</b> ${escapeHtml(nn)}</p>` : ""}
+    ${kTable(sp)}
+  </div>`;
+}
+function kPrepHint(fr){
+  return fr.wo ? `«${fr.prep}» — Wechselpräposition: по глаголу спроси «где?» или «куда?»` : `предлог «${fr.prep}» всегда требует одного и того же падежа`;
+}
+function kHintText(t, withDecl){
+  const sp = t.sp, fr = t.fr, g = kG(sp);
+  const who = sp.num==="pl" ? `${sp.n.pl} — множественное число` : `${sp.n.de} — ${K_G_RU[g]} (${K_DEF.Nom[g]})`;
+  const q = fr.prep ? kPrepHint(fr) : fr.q;
+  const decl = withDecl && sp.adj ? ` · тип склонения: ${({weak:"после der-слова", mixed:"после ein-слова", strong:"без артикля"})[K_DECL[sp.det]]}` : "";
+  return `${who} · ${q}${decl}`;
+}
+
+/* ---- генерация заданий ---- */
+const K_BLOCKS = {
+  kasus:{title:"Падежи", sub:"Nominativ, Akkusativ, Dativ, Genitiv: кто? кого? кому? чей?", ico:"layers",
+    frames:f=> !f.prep, adj:0.25, formats:["case","case","det","det","type","build","error","match"]},
+  adj:{title:"Склонение прилагательных", sub:"Окончания после der, после ein и без артикля", ico:"pen",
+    frames:()=> true, adj:"always", formats:["adj","adj","adj","type","build","error","match"]},
+  prep:{title:"Предлоги и падежи", sub:"mit, für, wegen… и где? / куда? у in, auf, an", ico:"pin",
+    frames:f=> !!f.prep, adj:0.3, formats:["case","case","det","det","type","build","error","prepmatch"]},
+  mix:{title:"Микс", sub:"Всё вместе: падежи, окончания и предлоги", ico:"shuffle",
+    frames:()=> true, adj:0.5, formats:["case","det","adj","type","build","error","match","prepmatch"]},
+};
+const K_LEN = 12;
+const K_LABEL = {case:"Какой падеж у выделенной группы?", det:"Вставь артикль в нужной форме", adj:"Выбери окончание прилагательного",
+  type:"Напиши группу в нужном падеже", build:"Собери группу из слов", error:"Найди ошибку и нажми на неправильное слово",
+  match:"Соедини форму с падежом", prepmatch:"Соедини предлог с падежом"};
+
+function kPlan(block){
+  const B = K_BLOCKS[block], uniq = [...new Set(B.formats)];
+  let list = shuffle(uniq);
+  while(list.length < K_LEN){
+    const f = kPick(B.formats);
+    if((f==="match" || f==="prepmatch") && list.includes(f)) continue;
+    list.push(f);
+  }
+  list = list.slice(0, K_LEN);
+  // без двух одинаковых форматов подряд
+  for(let tries=0; tries<50; tries++){
+    let bad = false;
+    for(let i=1;i<list.length;i++) if(list[i]===list[i-1]){ bad = true; const j = Math.floor(Math.random()*list.length); [list[i],list[j]] = [list[j],list[i]]; }
+    if(!bad) break;
+  }
+  return list;
+}
+function kMakeTask(fmt, block){
+  const B = K_BLOCKS[block];
+  if(fmt==="prepmatch") return {fmt};
+  for(let tries=0; tries<60; tries++){
+    let frames = K_FRAMES.filter(B.frames);
+    if(fmt==="match") frames = frames.filter(f=> K_NOUNS.some(n=> n.g==="m" && !n.mass && kHas(n, f.need)));
+    const fresh = frames.filter(f=> !kS.usedFrames.has(f.s));
+    const fr = kPick(fresh.length ? fresh : frames);
+    let adjMode = B.adj;
+    if(fmt==="adj") adjMode = "always";
+    let sp = kMakeSpec(fr, adjMode, kS.usedNouns);
+    if(fmt==="adj" && !sp.adj) continue;
+    if(fmt==="det" && sp.det==="none") continue;
+    if(fmt==="type" && fr.c==="Nom") continue;   // в Nominativ подсказка-основа совпала бы с ответом
+    if(fmt==="match"){
+      // для сопоставления — м.р. ед.ч.: у него все 4 формы разные
+      const ms = K_NOUNS.filter(n=> n.g==="m" && !n.mass && kHas(n, fr.need));
+      const n = kPick(ms);
+      const adjs = n.a || K_ADJ.filter(a=> kHas(n, a[1])).map(a=> a[0]);
+      sp = {n, num:"sg", det:kPick(["def","indef", n.pos ? "mein" : "dies"]), adj: block==="adj" || Math.random()<0.6 ? kPick(adjs) : null, c:fr.c};
+    }
+    const t = {fmt, fr, sp, vars:kVariants(fr, sp)};
+    if(fmt==="error" && !kMakeError(t)) continue;
+    if(fmt==="build" && !kMakeTiles(t)) continue;
+    kS.usedFrames.add(fr.s); kS.usedNouns.add(sp.n.de);
+    return t;
+  }
+  return kMakeTask("case", "kasus");
+}
+// Варианты артикля: формы той же «семьи», которые здесь неверны
+function kDetOptions(t){
+  const sp = t.sp, p = kParts(sp), g = kG(sp);
+  const cur = kSplit(t.fr, sp.num);
+  const ok = new Set(t.vars.filter(v=> v.p.adj===p.adj && v.p.noun===p.noun && v.before===cur.before && v.after===cur.after).map(v=> v.p.det));
+  const pool = [];
+  K_CASES.forEach(c=> { const d = kDet(sp.det, c, g); if(d) pool.push(d); });
+  ["m","f","n","pl"].forEach(x=> K_CASES.forEach(c=>{ const d = kDet(sp.det, c, x); if(d) pool.push(d); }));
+  const ban = kBanned(t);
+  const wrong = [...new Set(pool)].filter(d=> !ok.has(d) && !ban.has(d));
+  // сначала — формы того же рода в других падежах
+  const opts = [p.det, ...wrong.slice(0,3)];
+  return {ok, opts:shuffle(opts)};
+}
+function kAdjOk(t){
+  const sp = t.sp, p = kParts(sp);
+  const cur = kSplit(t.fr, sp.num);
+  return new Set(t.vars.filter(v=> v.p.det===p.det && v.p.noun===p.noun && v.before===cur.before && v.after===cur.after).map(v=> v.p.end));
+}
+function kMakeError(t){
+  const sp = t.sp, p = kParts(sp), g = kG(sp);
+  const sents = new Set(t.vars.map(v=> (v.before ? v.before+kJoin(v.p)+v.after : kCap(kJoin(v.p))+v.after)));
+  const cands = [], ban = kBanned(t);
+  kOtherCases(t).forEach(c=>{
+    const q = kParts(sp, c);
+    if(p.det && q.det && q.det!==p.det && !ban.has(q.det)) cands.push({slot:"det", from:p.det, to:q.det});
+    if(sp.adj && q.adj!==p.adj) cands.push({slot:"adj", from:p.adj, to:q.adj});
+    if(q.noun!==p.noun) cands.push({slot:"noun", from:p.noun, to:q.noun});
+  });
+  if(sp.adj) ["e","en","er","es","em"].forEach(e=>{ if(e!==p.end) cands.push({slot:"adj", from:p.adj, to:sp.adj+e}); });
+  for(const cd of shuffle(cands)){
+    const bad = Object.assign({}, p, {[cd.slot]:cd.to});
+    const {before, after} = kSplit(t.fr, sp.num);
+    const s = before ? before+kJoin(bad)+after : kCap(kJoin(bad))+after;
+    if(sents.has(s)) continue;
+    const words = s.split(" ");
+    const npStart = before ? before.split(" ").length-1 : 0;
+    const order = ["det","adj","noun"].filter(k=> bad[k]);
+    const idx = npStart + order.indexOf(cd.slot);
+    t.err = {words, idx, wrong:cd.to, right:cd.from, slot:cd.slot};
+    return true;
+  }
+  return false;
+}
+function kMakeTiles(t){
+  const sp = t.sp, p = kParts(sp);
+  const slots = ["det","adj","noun"].filter(k=> p[k]);
+  const right = slots.map(k=> p[k]);
+  const extra = new Map(), ban = kBanned(t);
+  kOtherCases(t).forEach(c=>{
+    const q = kParts(sp, c);
+    slots.forEach(k=>{ if(q[k] && !right.includes(q[k]) && !(k==="det" && ban.has(q[k]))) extra.set(q[k], k); });
+  });
+  if(sp.adj) ["e","en","er","es","em"].forEach(e=>{ const w = sp.adj+e; if(!right.includes(w)) extra.set(w, "adj"); });
+  const dis = shuffle([...extra.entries()]).slice(0, Math.max(2, 6-right.length));
+  if(!dis.length) return false;
+  // если группа стоит в начале предложения, первое слово — с большой буквы (и его «двойники» тоже)
+  const first = !kSplit(t.fr, sp.num).before;
+  const capIf = (w,k)=> first && k===slots[0] ? kCap(w) : w;
+  t.right = right.map((w,i)=> capIf(w, slots[i]));
+  t.tiles = shuffle([...t.right, ...dis.map(([w,k])=> capIf(w,k))]);
+  return true;
+}
+
+/* ---- состояние и экраны ---- */
+const K_KEY = "kasus.v1";
+let kStats = dLoad(K_KEY, {best:{}, runs:0});
+let kS = null;
+function kRenderStart(){
+  kS = null;
+  dEl("kRun").hidden = true; dEl("kEnd").hidden = true; dEl("kStart").hidden = false;
+  dEl("kStart").innerHTML = `
+    <h1 class="serif">Падежи и склонение</h1>
+    <p class="sub">Задания каждый раз новые. После ответа — подробный разбор: почему этот падеж, какой род, откуда окончание. Если сложно, жми «Подсказка».</p>
+    <div class="home-grid">${Object.entries(K_BLOCKS).map(([id,B])=>{
+      const b = kStats.best[id];
+      return `<button class="home-card" data-kb="${id}"><div class="badge-mono">${icoSVG(B.ico)}</div><div class="txt"><div class="t">${escapeHtml(B.title)}</div>
+        <div class="d">${escapeHtml(B.sub)}${b!=null ? ` · лучший результат ${b}/${K_LEN}` : ""}</div></div><div class="chevron">›</div></button>`;
+    }).join("")}</div>
+    <p class="k-legend">${K_LEN} заданий в 8 форматах: выбери падеж, вставь артикль, выбери окончание, напиши форму, собери группу, найди ошибку и соедини пары.</p>`;
+  dEl("kStart").querySelectorAll("[data-kb]").forEach(b=> b.onclick = ()=> kStart(b.dataset.kb));
+  window.scrollTo(0,0);
+}
+function kStart(block){
+  kS = {block, i:0, correct:0, hinted:0, mistakes:[], usedFrames:new Set(), usedNouns:new Set()};
+  kS.tasks = kPlan(block).map(f=> ({fmt:f, pending:true}));
+  dEl("kStart").hidden = true; dEl("kEnd").hidden = true; dEl("kRun").hidden = false;
+  kRender();
+}
+function kRender(){
+  if(kS.tasks[kS.i].pending) kS.tasks[kS.i] = kMakeTask(kS.tasks[kS.i].fmt, kS.block);
+  const t = kS.tasks[kS.i];
+  dEl("kBlock").textContent = K_BLOCKS[kS.block].title;
+  dEl("kCount").textContent = (kS.i+1)+" / "+K_LEN;
+  dEl("kProg").style.width = Math.round(kS.i/K_LEN*100)+"%";
+  const box = dEl("kTask");
+  ({case:kRCase, det:kRDet, adj:kRAdj, type:kRType, build:kRBuild, error:kRError, match:kRMatch, prepmatch:kRPrepMatch})[t.fmt](t, box);
+  window.scrollTo(0,0);
+}
+function kShell(t, body, opts){
+  opts = opts || {};
+  return `<div class="q-label">${escapeHtml(K_LABEL[t.fmt])}</div>${body}
+    <div class="k-hintbox" hidden></div>
+    <div class="hint-row"><button type="button" class="hint-btn k-hint">Подсказка</button></div>
+    <div class="d-fb feedback"></div><div class="k-explain"></div>
+    <div class="daily-actions">${opts.check ? `<button class="primary k-check">Prüfen</button>` : ""}<button class="primary k-next" style="display:none">Weiter →</button></div>`;
+}
+function kWireHint(t, box, text){
+  const hb = box.querySelector(".k-hint");
+  hb.onclick = ()=>{
+    hb.disabled = true; t.hinted = true;
+    if(typeof text==="function"){ text(); return; }
+    const el = box.querySelector(".k-hintbox"); el.hidden = false; el.textContent = "💡 " + text;
+  };
+}
+function kSentHTML(t, mid){
+  const {before, after} = kSplit(t.fr, t.sp.num);
+  return `<div class="q-sent">${escapeHtml(before)}${mid}${escapeHtml(after)}</div>`;
+}
+// Итог задания: отметка, разбор, кнопка «Weiter»
+function kDone(t, box, ok, explainHTML, mistakeText){
+  if(t.answered) return;
+  t.answered = true;
+  aTrack();
+  if(ok) kS.correct++;
+  if(t.hinted) kS.hinted++;
+  if(!ok && mistakeText) kS.mistakes.push(mistakeText);
+  const fb = box.querySelector(".d-fb");
+  fb.className = "d-fb feedback " + (ok ? "correct" : "wrong");
+  fb.textContent = ok ? (t.hinted ? "Richtig! (с подсказкой)" : "Richtig!") : "Не совсем — смотри разбор";
+  box.querySelector(".k-explain").innerHTML = explainHTML;
+  const say = box.querySelector(".k-say");
+  if(say) say.onclick = ()=> dSpeak(say.previousElementSibling.textContent);
+  const hb = box.querySelector(".k-hint"); if(hb) hb.disabled = true;
+  const c = box.querySelector(".k-check"); if(c) c.style.display = "none";
+  const nb = box.querySelector(".k-next"); nb.style.display = ""; nb.onclick = kNext; nb.focus({preventScroll:true});
+}
+function kNext(){
+  kS.i++;
+  if(kS.i >= K_LEN) kFinish(); else kRender();
+}
+function kOptsHTML(labels, cls){ return `<div class="options ${cls||""}">${labels.map((l,i)=>`<button class="opt" data-i="${i}">${escapeHtml(l)}</button>`).join("")}</div>`; }
+function kWireOpts(box, isRight, onDone){
+  box.querySelectorAll(".options .opt").forEach(b=> b.onclick = ()=>{
+    const ok = isRight(+b.dataset.i);
+    box.querySelectorAll(".options .opt").forEach(x=>{ x.disabled = true; if(isRight(+x.dataset.i)) x.classList.add("correct"); });
+    if(!ok) b.classList.add("wrong");
+    onDone(ok, +b.dataset.i);
+  });
+}
+const kMist = t=> kSentence(t.fr, t.sp);
+
+// 1. Какой падеж?
+function kRCase(t, box){
+  const p = kParts(t.sp);
+  const {before} = kSplit(t.fr, t.sp.num);
+  const np = before ? kJoin(p) : kCap(kJoin(p));
+  box.innerHTML = kShell(t, kSentHTML(t, `<b class="k-np">${escapeHtml(np)}</b>`) + kOptsHTML(K_CASES.map(c=> K_CASE_DE[c]), "k-cases"));
+  kWireHint(t, box, t.fr.prep ? kPrepHint(t.fr) : t.fr.q);
+  kWireOpts(box, i=> K_CASES[i]===t.sp.c, ok=> kDone(t, box, ok, kExplain(t), kMist(t)));
+}
+// 2. Вставь артикль
+function kRDet(t, box){
+  const p = kParts(t.sp), {ok, opts} = kDetOptions(t);
+  const first = !kSplit(t.fr, t.sp.num).before;
+  const show = d=> first ? kCap(d) : d;
+  const rest = [p.adj, p.noun].filter(Boolean).join(" ");
+  box.innerHTML = kShell(t, kSentHTML(t, `<span class="gap">___</span> ${escapeHtml(rest)}`) + kOptsHTML(opts.map(show), "k-cases"));
+  kWireHint(t, box, kHintText(t));
+  kWireOpts(box, i=> ok.has(opts[i]), good=>{
+    const gap = box.querySelector(".gap"); gap.textContent = show(p.det); gap.classList.add(good ? "ok" : "bad");
+    kDone(t, box, good, kExplain(t), kMist(t));
+  });
+}
+// 3. Окончание прилагательного
+function kRAdj(t, box){
+  const p = kParts(t.sp), ok = kAdjOk(t), ends = ["e","en","er","es","em"];
+  const first = !kSplit(t.fr, t.sp.num).before;
+  const stem = first && !p.det ? kCap(t.sp.adj) : t.sp.adj;
+  const det = p.det ? (first ? kCap(p.det) : p.det) + " " : "";
+  box.innerHTML = kShell(t, kSentHTML(t, `${escapeHtml(det)}${escapeHtml(stem)}<span class="gap k-end">__</span> ${escapeHtml(p.noun)}`)
+    + kOptsHTML(ends.map(e=> "-"+e), "k-ends"));
+  kWireHint(t, box, kHintText(t, true));
+  kWireOpts(box, i=> ok.has(ends[i]), good=>{
+    const gap = box.querySelector(".gap"); gap.textContent = p.end; gap.classList.add(good ? "ok" : "bad");
+    kDone(t, box, good, kExplain(t), kMist(t));
+  });
+}
+// 4. Напиши форму
+function kRType(t, box){
+  const base = kJoin(kParts(t.sp, "Nom"));
+  const want = kJoin(kParts(t.sp));
+  box.innerHTML = kShell(t, kSentHTML(t, `<span class="gap">______</span>`) + `<div class="q-sub">(${escapeHtml(base)})</div>`
+    + `${D_INPUT}${D_UMLAUTS}`, {check:true});
+  kWireHint(t, box, kHintText(t, true));
+  const inp = box.querySelector(".d-in");
+  dWireUmlauts(box);
+  const check = ()=>{
+    if(!inp.value.trim()){ inp.focus(); return; }
+    const good = normalize(inp.value)===normalize(want);
+    inp.disabled = true;
+    const gap = box.querySelector(".gap"); gap.textContent = kSplit(t.fr, t.sp.num).before ? want : kCap(want); gap.classList.add(good ? "ok" : "bad");
+    const extra = good ? "" : `Твой ответ: «${escapeHtml(inp.value.trim())}» → правильно: «<b>${escapeHtml(want)}</b>».`;
+    kDone(t, box, good, kExplain(t, extra), kMist(t));
+  };
+  box.querySelector(".k-check").onclick = check;
+  inp.addEventListener("keydown", e=>{ if(e.key==="Enter" && !t.answered) check(); });
+  inp.focus();
+}
+// 5. Собери группу
+function kRBuild(t, box){
+  box.innerHTML = kShell(t, kSentHTML(t, `<span class="gap">______</span>`)
+    + `<div class="built"><span class="built-hint">нажимай на слова по порядку</span></div>`
+    + `<div class="tiles">${t.tiles.map((w,i)=>`<button class="tile" data-i="${i}">${escapeHtml(w)}</button>`).join("")}</div>`, {check:true});
+  kWireHint(t, box, kHintText(t, true));
+  const built = box.querySelector(".built"), picked = [];
+  const redraw = ()=>{
+    built.innerHTML = picked.length ? picked.map(i=>`<button class="tile" data-b="${i}">${escapeHtml(t.tiles[i])}</button>`).join("") : `<span class="built-hint">нажимай на слова по порядку</span>`;
+    box.querySelectorAll(".tiles .tile").forEach(b=> b.classList.toggle("used", picked.includes(+b.dataset.i)));
+    built.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ if(t.answered) return; picked.splice(picked.indexOf(+b.dataset.b),1); redraw(); });
+  };
+  box.querySelectorAll(".tiles .tile").forEach(b=> b.onclick = ()=>{ if(t.answered) return; picked.push(+b.dataset.i); redraw(); });
+  box.querySelector(".k-check").onclick = ()=>{
+    if(!picked.length) return;
+    const got = picked.map(i=> t.tiles[i]).join(" "), want = t.right.join(" ");
+    const good = got===want;
+    built.classList.add(good ? "ok" : "bad");
+    box.querySelector(".gap").textContent = want; box.querySelector(".gap").classList.add(good ? "ok" : "bad");
+    const extra = good ? "" : `Ты собрал(а): «${escapeHtml(got)}» → правильно: «<b>${escapeHtml(want)}</b>».`;
+    kDone(t, box, good, kExplain(t, extra), kMist(t));
+  };
+}
+// 6. Найди ошибку
+function kRError(t, box){
+  const e = t.err;
+  box.innerHTML = kShell(t, `<div class="k-toks">${e.words.map((w,i)=>`<button class="tile k-tok" data-i="${i}">${escapeHtml(w)}</button>`).join("")}</div>`);
+  kWireHint(t, box, kHintText(t, true) + " · ошибка — в артикле, прилагательном или существительном");
+  box.querySelectorAll(".k-tok").forEach(b=> b.onclick = ()=>{
+    if(t.answered) return;
+    const i = +b.dataset.i, good = i===e.idx;
+    box.querySelectorAll(".k-tok").forEach(x=> x.disabled = true);
+    if(!good) b.classList.add("miss");
+    const wb = box.querySelector(`.k-tok[data-i="${e.idx}"]`);
+    wb.classList.add("bad");
+    wb.innerHTML = `<s>${escapeHtml(e.words[e.idx])}</s> → ${escapeHtml(e.idx===0 ? kCap(e.right) : e.right)}`;
+    const extra = `Ошибка: «${escapeHtml(e.wrong)}» — это форма другого падежа. Правильно: «<b>${escapeHtml(e.right)}</b>».`;
+    kDone(t, box, good, kExplain(t, extra), kMist(t));
+  });
+}
+// 7. Соедини форму с падежом
+function kMatchUI(t, box, left, right, isPair, explainHTML, hintPair){
+  box.innerHTML = kShell(t, `<div class="match-grid">
+    <div class="match-col">${left.map((l,i)=>`<button class="match-btn serif" data-side="l" data-k="${i}">${escapeHtml(l)}</button>`).join("")}</div>
+    <div class="match-col">${right.map((r,i)=>`<button class="match-btn" data-side="r" data-k="${i}">${escapeHtml(r)}</button>`).join("")}</div></div>`);
+  let sel = null, errors = 0, done = 0;
+  const finish = ()=> kDone(t, box, errors===0, explainHTML, errors ? "Соедини: " + left.join(" · ") : null);
+  const mark = (li, ri)=>{
+    box.querySelector(`[data-side="l"][data-k="${li}"]`).classList.add("done");
+    box.querySelector(`[data-side="r"][data-k="${ri}"]`).classList.add("done");
+    if(++done===left.length) finish();
+  };
+  kWireHint(t, box, ()=>{
+    // подсказка: соединяем одну пару
+    for(let li=0; li<left.length; li++){
+      const lb = box.querySelector(`[data-side="l"][data-k="${li}"]`);
+      if(lb.classList.contains("done")) continue;
+      const ri = right.findIndex((r,k)=> isPair(li,k));
+      box.querySelectorAll(".match-btn.sel").forEach(x=> x.classList.remove("sel")); sel = null;
+      mark(li, ri); break;
+    }
+  });
+  box.querySelectorAll(".match-btn").forEach(b=> b.onclick = ()=>{
+    if(t.answered || b.classList.contains("done")) return;
+    if(!sel || sel.dataset.side===b.dataset.side){
+      box.querySelectorAll(".match-btn.sel").forEach(x=> x.classList.remove("sel"));
+      sel = b; b.classList.add("sel"); return;
+    }
+    const L = sel.dataset.side==="l" ? sel : b, R = sel.dataset.side==="r" ? sel : b;
+    sel.classList.remove("sel"); sel = null;
+    if(isPair(+L.dataset.k, +R.dataset.k)) mark(+L.dataset.k, +R.dataset.k);
+    else { errors++; [L,R].forEach(x=>{ x.classList.add("err"); setTimeout(()=> x.classList.remove("err"), 600); }); }
+  });
+}
+function kRMatch(t, box){
+  const sp = t.sp;
+  const forms = K_CASES.map(c=> ({c, s:kJoin(kParts(sp, c))}));
+  const left = shuffle(forms), right = shuffle(K_CASES.slice());
+  const lines = K_CASES.map(c=>{
+    const p = kParts(sp, c);
+    return `<p><b>${escapeHtml(kJoin(p))}</b> — ${K_CASE_DE[c]} (${K_CASE_Q[c]}): артикль ${escapeHtml(p.det)}${sp.adj ? `, окончание -${p.end}` : ""}${p.noun!==sp.n.de ? `, существительное ${escapeHtml(p.noun)}` : ""}.</p>`;
+  }).join("");
+  const nn = sp.n.wk ? `<p>${escapeHtml(sp.n.de)} — «слабое» существительное (n-Deklination): кроме Nominativ, везде ${escapeHtml(sp.n.wk)}.</p>`
+    : `<p>В Genitiv у м.р. к существительному добавляется -s/-es: ${escapeHtml(sp.n.gen)}.</p>`;
+  const tab = kTable(Object.assign({}, sp, {c:"Nom"})).replace(/ class="row"/g,"").replace(/ class="on"/g,"");
+  const html = `<div class="k-why"><p><b>${escapeHtml(sp.n.de)}</b> — ${K_G_RU.m} («${escapeHtml(sp.n.ru)}»). Падеж лучше всего виден по артиклю: у м.р. все четыре формы разные.</p>${lines}${nn}${sp.adj ? `<p>${escapeHtml(kAdjRule(Object.assign({}, sp, {c:"Dat"}), kParts(sp,"Dat")))}</p>` : ""}${tab}</div>`;
+  kMatchUI(t, box, left.map(f=> f.s), right.map(c=> K_CASE_DE[c]), (li,ri)=> left[li].c===right[ri], html);
+}
+function kRPrepMatch(t, box){
+  const cats = ["Akk","Dat","Gen","W"];
+  const pairs = cats.map(c=> ({c, p:kPick(K_PREPS[c])}));
+  const label = {Akk:"Akkusativ", Dat:"Dativ", Gen:"Genitiv", W:"Akk или Dat (куда / где)"};
+  const left = shuffle(pairs), right = shuffle(cats.slice());
+  const html = `<div class="k-why">${pairs.map(x=> `<p><b>${escapeHtml(x.p[0])}</b> (${escapeHtml(x.p[1])}) → ${label[x.c]}. ${escapeHtml(K_PREP_RULE[x.c])}</p>`).join("")}
+    <p>Запоминалка для Akkusativ — «DOGFU»: durch, ohne, gegen, für, um. Для Dativ — «aus-bei-mit-nach-seit-von-zu».</p></div>`;
+  kMatchUI(t, box, left.map(x=> `${x.p[0]} (${x.p[1]})`), right.map(c=> label[c]), (li,ri)=> left[li].c===right[ri], html);
+}
+function kFinish(){
+  const score = kS.correct, b = kS.block;
+  kStats.runs++;
+  if(kStats.best[b]==null || score > kStats.best[b]) kStats.best[b] = score;
+  dSave(K_KEY, kStats);
+  dEl("kRun").hidden = true; dEl("kEnd").hidden = false;
+  dEl("kEnd").innerHTML = `<div class="panel">
+    <div class="q-label">${escapeHtml(K_BLOCKS[b].title)}</div>
+    <div class="end-score">${score}/${K_LEN}</div>
+    <p class="sub" style="text-align:center">${score===K_LEN ? "Идеально!" : score>=9 ? "Отлично, почти без ошибок" : score>=6 ? "Хорошо — разбери ошибки ниже" : "Падежи требуют практики — попробуй ещё раз"}${kS.hinted ? ` · подсказок: ${kS.hinted}` : ""}</p>
+    ${kS.mistakes.length ? `<div class="k-why"><p><b>Правильные варианты там, где были ошибки:</b></p>${kS.mistakes.map(m=>`<p>${escapeHtml(m)}</p>`).join("")}</div>` : ""}
+    <div class="daily-actions stack">
+      <button class="primary" id="kAgain">Ещё ${K_LEN} заданий</button>
+      <button id="kBack">К разделам</button>
+    </div></div>`;
+  dEl("kAgain").onclick = ()=> kStart(b);
+  dEl("kBack").onclick = kRenderStart;
+  window.scrollTo(0,0);
+}
+
 /* ================= КАЛЕНДАРЬ АКТИВНОСТИ ================= */
 // Сколько заданий выполнено за день — во всех режимах
 const A_KEY = "activity.v1";
@@ -5127,6 +5918,9 @@ const ICONS = {
   basket:'<path d="m15 11-1 9M19 11l-4-7M2 11h20M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4M4.5 15.5h15M5 11l4-7M9 11l1 9"/>',
   package:'<path d="M11 21.7a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7z"/><path d="M12 22V12M3.3 7 12 12l8.7-5M7.5 4.3l9 5.1"/>',
   briefcase:'<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/>',
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4"/>',
   bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>',
 };
 function icoSVG(k){ return `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ""}</svg>`; }
