@@ -310,6 +310,10 @@
   .k-tab td:first-child{text-align:left;color:var(--ink-muted);font-size:11.5px;}
   .k-tab tr.row td{background:color-mix(in srgb, var(--accent-soft) 70%, transparent);}
   .k-tab td.on{background:var(--accent) !important;color:var(--surface);font-weight:700;}
+  .k-tab td b{font-weight:600;}
+  .k-tab td small{font-size:11.5px;color:var(--ink-muted);}
+  .k-tab td.on small{color:inherit;}
+  .gap.k-end{min-width:30px;padding:0 2px;}
   .k-toks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px;}
   .k-tok:disabled{cursor:default;}
   .k-tok.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:600;}
@@ -5284,8 +5288,9 @@ function kTable(sp){
   const head = `<tr><th></th>${["m","f","n","pl"].map(x=>`<th>${K_G_SHORT[x]}</th>`).join("")}</tr>`;
   const rows = K_CASES.map(c=> `<tr class="${c===sp.c ? "row" : ""}"><td>${K_CASE_DE[c]}</td>${["m","f","n","pl"].map(x=>{
     const d = kDet(fam, c, x);
-    const cell = d===null ? "—" : [d, sp.adj ? "…"+K_ADJ_END[decl][c][x] : ""].filter(Boolean).join(" ");
-    return `<td class="${c===sp.c && x===g ? "on" : ""}">${escapeHtml(cell)}</td>`;
+    const end = sp.adj ? `<small>-${K_ADJ_END[decl][c][x]}</small>` : "";
+    const cell = d===null ? "—" : (d ? `<b>${escapeHtml(d)}</b>` : "") + (d && end ? "<br>" : "") + end;
+    return `<td class="${c===sp.c && x===g ? "on" : ""}">${cell}</td>`;
   }).join("")}</tr>`).join("");
   return `<table class="k-tab">${head}${rows}</table>`;
 }
